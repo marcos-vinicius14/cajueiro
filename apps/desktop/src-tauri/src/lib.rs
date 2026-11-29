@@ -11,3 +11,15 @@ pub fn run() {
         .run(tauri::generate_context!())
         .expect("error while running Cajueiro");
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn hello_command_returns_core_greeting() {
+        let greeting = hello("Cajueiro".to_string());
+        assert_eq!(greeting.message, "Hello, Cajueiro! from Cajueiro core");
+        assert_eq!(greeting.core_version, cajueiro_core::VERSION);
+    }
+}
