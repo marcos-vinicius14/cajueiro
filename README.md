@@ -38,12 +38,30 @@ apps/desktop/src-tauri/ Tauri v2 shell (crate cajueiro-desktop)
 The same commands work on Linux, macOS, and Windows:
 
 ```sh
-pnpm install                          # install frontend deps
+pnpm install                          # install frontend deps & register pre-commit hooks
 pnpm tauri dev                        # build and launch the desktop app with hot reload
 pnpm tauri build                      # production build + installers
 cargo run -p cajueiro-mcp -- --version  # run the MCP bridge
 cargo test --workspace                # Rust tests
 ```
+
+## Verification & Contributing
+
+Run the unified verification command before opening a pull request:
+
+```sh
+pnpm verify         # run all web and Rust checks (format, lint, type-check, tests)
+pnpm format         # auto-format web (Prettier) and Rust (rustfmt) files
+```
+
+You can also run checks per workspace:
+
+```sh
+pnpm verify:web     # prettier --check, eslint, tsc --noEmit, vitest
+pnpm verify:rust    # cargo fmt --check, cargo clippy -D warnings, cargo test
+```
+
+Running `pnpm install` automatically registers a Git pre-commit hook (via Husky and `lint-staged`) that checks formatting and linting on staged files before each commit.
 
 ## License
 
