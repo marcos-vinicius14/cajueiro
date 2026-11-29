@@ -8,7 +8,7 @@ A local-first, modular desktop app for personal notes and study. Your **Notes** 
 
 - **Rust** workspace: `cajueiro-core` (UI-agnostic library, no Tauri dependency), `cajueiro-desktop` (Tauri v2 shell), `cajueiro-mcp` (local MCP bridge binary)
 - **Tauri v2** desktop shell
-- **TypeScript + React** frontend built with Vite
+- **TypeScript + React 18 + StyleX + CodeMirror 6** frontend built with Vite
 - **pnpm** workspaces
 
 ## Repository layout
@@ -35,7 +35,22 @@ apps/desktop/src-tauri/ Tauri v2 shell (crate cajueiro-desktop)
 
 ## Development
 
-The same commands work on Linux, macOS, and Windows:
+### Quick start with `Makefile` (Linux / macOS)
+
+A root [`Makefile`](Makefile) automates starting and stopping the local desktop environment:
+
+```sh
+make setup    # install Node and Rust workspace dependencies
+make up       # start the Tauri desktop app + Vite dev server in the background
+make logs     # follow logs from the background environment
+make status   # check whether the local environment is running
+make down     # stop the Tauri app and Vite dev server cleanly
+make dev      # run the Tauri desktop app in the foreground (Ctrl+C to stop)
+make verify   # run all web and Rust checks
+make build    # build the production desktop frontend bundle
+```
+
+### Direct commands (Linux, macOS, and Windows)
 
 ```sh
 pnpm install                          # install frontend deps & register pre-commit hooks
@@ -45,7 +60,9 @@ cargo run -p cajueiro-mcp -- --version  # run the MCP bridge
 cargo test --workspace                # Rust tests
 ```
 
-## Verification & Contributing
+## Contributing
+
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow, commit conventions, and pull request guidelines, and review [GLOSSARY.md](GLOSSARY.md) and [docs/roadmap.md](docs/roadmap.md) to align with our domain terminology and roadmap.
 
 Run the unified verification command before opening a pull request:
 
