@@ -1,0 +1,19 @@
+# Rust
+target/
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+# Tauri generated
+apps/desktop/src-tauri/gen/schemas/
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+# Misc
+*.log
+.env*
+!.env.example
